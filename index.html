@@ -211,9 +211,14 @@ mark{background:#fff0a8;color:#3d3200;border-radius:3px;padding:0 2px}
 .lin-role textarea{margin-top:12px;font-size:14px;line-height:1.6;color:var(--ink)}
 .lin-comp{margin-top:10px;color:var(--ink)}
 @media(max-width:600px){.lin-role{margin-left:0}}
+.grid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cad{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:6px 0}.cad input{margin:0}
+.lbl.a0{background:light-dark(#e9f2ff,#1c2b42);color:var(--anil)}.lbl.a1{background:light-dark(#dcfff1,#1c3329);color:var(--ok)}.lbl.a2{background:light-dark(#f3f0ff,#2b2541);color:light-dark(#5e4db2,#b8acf6)}.lbl.a3{background:light-dark(#fff3eb,#3a2618);color:light-dark(#a54800,#fea362)}.lbl.a4{background:light-dark(#e7f9ff,#163038);color:light-dark(#206a83,#9dd9ee)}.lbl.a5{background:light-dark(#ffecf8,#3a1c30);color:light-dark(#943d73,#f797d2)}
+[data-newfor]{margin-top:6px}
+@media(max-width:600px){.cad{grid-template-columns:minmax(0,1fr) auto}.cad .muted{display:none}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:16px 0;padding:12px 0;border-block:1px solid var(--line)}
 .facts div{font-size:12px;color:var(--mute)}.facts b{display:block;color:var(--ink);font-size:14px;font-weight:500}
-@media(max-width:900px){.grid,.grid.li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid,.grid.li,.grid.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.navlbl,.foot{display:none}#nav{flex-direction:row;flex-wrap:wrap;flex:1 1 100%;order:3}.cta{margin:0 0 0 auto;padding:0 12px}input,select,textarea{font-size:16px}}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.thread{grid-template-columns:repeat(7,minmax(0,1fr))}.day.old{display:none}.st{grid-template-columns:44px 16px minmax(0,1fr)}.st::before{left:63px}.board{grid-template-columns:repeat(4,minmax(78vw,1fr))}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -233,6 +238,8 @@ mark{background:#fff0a8;color:#3d3200;border-radius:3px;padding:0 2px}
     <a href="#relatorios" data-r="relatorios"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Relatórios</a>
     <a href="#cases" data-r="cases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Cases de portfólio</a>
     <a href="#linkedin" data-r="linkedin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>Texto para LinkedIn</a>
+    <span class="navlbl">Ajustes</span>
+    <a href="#cadastros" data-r="cadastros"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Áreas e clientes</a>
   </nav>
   <div class="foot">Dados de exemplo, salvos só neste navegador.<br><button data-act="reset">Restaurar exemplo</button></div>
 </aside>
@@ -242,7 +249,7 @@ mark{background:#fff0a8;color:#3d3200;border-radius:3px;padding:0 2px}
 <script>
 {
 const K='trama.v1';
-const AREAS=['Pós-venda','Catálogo'];
+const AREA0=['Pós-venda','Catálogo'];
 const ST={backlog:'Backlog',andamento:'Em andamento',concluida:'Concluída',cancelada:'Cancelada'};
 const DST={vigente:'Vigente',substituida:'Substituída',revertida:'Revertida'};
 const TIPOS={link:'Link',pesquisa:'Pesquisa',tela:'Tela',documento:'Documento'};
@@ -306,7 +313,7 @@ function seed(){
     dec('c11','d3','r14','Motivo do cancelamento obrigatório','Dados precisa entender por que as pessoas cancelam.','substituida'),
     dec('c12','d3','r15','Motivo do cancelamento opcional','No teste interno, o campo obrigatório fez 3 de 8 pessoas desistirem do fluxo; opcional ainda teve 70% de preenchimento.','vigente','c11')
   ];
-  return {v:2,demandas,registros,decisoes,cases:[],perfil:{nome:'',papel:'Product Designer',empresa:''}};
+  return {v:2,areas:AREA0.slice(),clientes:['Casa Aurora'],demandas,registros,decisoes,cases:[],perfil:{nome:'',papel:'Product Designer',empresa:''}};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}
@@ -314,6 +321,8 @@ if(!S||!Array.isArray(S.demandas))S=seed();
 if(!S.v){const sd=seed();['demandas','registros','decisoes'].forEach(k=>sd[k].forEach(x=>{if(!S[k].some(y=>y.id===x.id))S[k].push(x)}));const d3=S.demandas.find(d=>d.id==='d3');if(d3&&!d3.resultado)d3.resultado=sd.demandas.find(d=>d.id==='d3').resultado;S.v=2;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 S.cases=S.cases||[];S.perfil=S.perfil||{nome:'',papel:'Product Designer',empresa:''};
 if(!Array.isArray(S.experiencias))S.experiencias=[{id:'e1',empresa:'Estúdio Norte',cargo:'Product Designer',inicio:'2024-01',fim:'',tipo:'Tempo integral',local:'Remoto'}];
+if(!Array.isArray(S.areas))S.areas=[...new Set(AREA0.concat(S.demandas.map(d=>d.area).filter(Boolean)))];
+if(!Array.isArray(S.clientes))S.clientes=[...new Set(['Casa Aurora'].concat(S.demandas.map(d=>d.cliente).filter(Boolean)))];
 S.demandas.forEach(d=>{if(d.cliente===undefined)d.cliente='Casa Aurora';if(!d.experienciaId)d.experienciaId=S.experiencias[0]?.id||''});
 S.linkedin=S.linkedin||{expId:S.experiencias[0]?.id||'',de:'',ate:'',cli:'segmento',segmento:'e-commerce de casa e decoração',tom:'resp',out:null};
 const persist=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -365,11 +374,11 @@ function vDemandas(){
   const rows=S.demandas.filter(d=>(!filt.area||d.area===filt.area)&&(!filt.q||norm(d.titulo+' '+d.ticket).includes(norm(filt.q))));
   const fb=(f,v,l)=>`<button data-act="filter" data-f="${f}" data-v="${v}" class="${filt[f]===v?'on':''}">${l}</button>`;
   const card=d=>{const regs=regsOf(d.id),nd=S.decisoes.filter(x=>x.demandaId===d.id).length,g=S.decisoes.filter(x=>x.demandaId===d.id&&x.status==='vigente'&&isGap(x)).length,last=regs.slice(-1)[0],imp=d.status==='concluida'&&!d.resultado;
-    return `<a class="kc" href="#demanda-${d.id}" draggable="true" data-id="${d.id}"><span class="kt">${esc(d.titulo)}</span><span class="km"><span>${regs.length} registros</span><span>· ${nd} decisões</span>${g?`<span class="pill gap">${g} lacuna</span>`:''}${imp?'<span class="pill gap">Medir impacto</span>':''}</span><span class="kf"><span class="lbl ${d.area==='Catálogo'?'sp':'pc'}">${esc(d.area)}</span><span class="key">${d.ticket?esc(d.ticket):(last?esc(fmt(last.data)):'Sem ticket')}</span></span></a>`};
+    return `<a class="kc" href="#demanda-${d.id}" draggable="true" data-id="${d.id}"><span class="kt">${esc(d.titulo)}</span><span class="km"><span>${regs.length} registros</span><span>· ${nd} decisões</span>${g?`<span class="pill gap">${g} lacuna</span>`:''}${imp?'<span class="pill gap">Medir impacto</span>':''}</span><span class="kf"><span class="lbl ${areaCls(d.area)}">${esc(d.area)}</span><span class="key">${d.ticket?esc(d.ticket):(last?esc(fmt(last.data)):'Sem ticket')}</span></span></a>`};
   main.innerHTML=`<div class="row" style="justify-content:space-between"><h1>Demandas</h1><button class="pri" data-act="new-dem" data-st="backlog">+ Nova demanda</button></div>
   <p class="sub">Arraste os cards entre as colunas para mudar o status.</p>
   <div id="newdem"></div>
-  <div class="row" style="align-items:flex-end;margin-bottom:16px"><div class="filters" style="margin:0">${fb('area','','Todas as áreas')}${AREAS.map(a=>fb('area',a,a)).join('')}</div><label style="flex:0 1 280px;margin-left:auto">Buscar<input id="dq" value="${esc(filt.q)}" placeholder="Título ou ticket"></label></div>
+  <div class="row" style="align-items:flex-end;margin-bottom:16px"><div class="filters" style="margin:0">${fb('area','','Todas as áreas')}${S.areas.map(a=>fb('area',a,a)).join('')}</div><label style="flex:0 1 280px;margin-left:auto">Buscar<input id="dq" value="${esc(filt.q)}" placeholder="Título ou ticket"></label></div>
   <div class="board">${Object.entries(ST).map(([k,v])=>{const cs=rows.filter(d=>d.status===k);return `<section class="col c-${k}" data-st="${k}"><header><h2>${v}</h2><span>${cs.length}</span></header><div class="cards">${cs.map(card).join('')||'<p class="muted empty">Nenhuma demanda.</p>'}</div><button class="ghost add" data-act="new-dem" data-st="${k}">+ Adicionar demanda</button></section>`}).join('')}</div>`;
   document.getElementById('dq').addEventListener('input',e=>{filt.q=e.target.value;const p=e.target.selectionStart;vDemandas();const n=document.getElementById('dq');n.focus();n.setSelectionRange(p,p)});
   let dragId='';
@@ -380,7 +389,7 @@ function vDemandas(){
     col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');const d=dm(dragId);dragId='';if(d&&d.status!==col.dataset.st){setStatus(d,col.dataset.st);vDemandas()}});
   });
 }
-function newDemForm(st='backlog'){return `<div class="card stack" style="margin-bottom:16px"><h3>Nova demanda</h3><div class="row2"><label>Título*<input id="nd-t"></label><label>Área<select id="nd-a">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select></label></div><div class="row2"><label>Ticket Jira<input id="nd-k" placeholder="Opcional"></label><label>Status<select id="nd-s">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select></label></div><label>Objetivo em uma frase<input id="nd-o"></label><div class="row"><button class="pri" data-act="save-new-dem">Criar</button><button class="ghost" data-act="cancel-new-dem">Cancelar</button></div></div>`}
+function newDemForm(st='backlog'){return `<div class="card stack" style="margin-bottom:16px"><h3>Nova demanda</h3><div class="row2"><label>Título*<input id="nd-t"></label><label>Área<select id="nd-a" data-newarea>${areaOpts('')}</select></label></div><div class="row2"><label>Ticket Jira<input id="nd-k" placeholder="Opcional"></label><label>Status<select id="nd-s">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===st?' selected':''}>${v}</option>`).join('')}</select></label></div><div class="row2"><label>Cliente / projeto<input id="nd-c" list="cli-list" value="${esc(lastCli())}" placeholder="Ex.: Casa Aurora"></label><label>Objetivo em uma frase<input id="nd-o"></label></div>${cliList()}<div class="row"><button class="pri" data-act="save-new-dem">Criar</button><button class="ghost" data-act="cancel-new-dem">Cancelar</button></div></div>`}
 
 function vDemanda(id){
   const d=dm(id);if(!d){main.innerHTML='<h1>Demanda não encontrada</h1><a href="#demandas">Voltar</a>';return}
@@ -392,7 +401,8 @@ function vDemanda(id){
   <h1>${esc(d.titulo)}</h1>
   <p class="sub">${esc(d.objetivo)||'Sem objetivo registrado.'}</p>
   <div class="row"><label style="max-width:220px">Status<select id="dst">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===d.status?' selected':''}>${v}</option>`).join('')}</select></label><a class="btn pri" href="#registrar-${d.id}" style="align-self:flex-end">Registrar nesta demanda</a><a class="btn" href="#case-${d.id}" style="align-self:flex-end">${caseOf(d.id)?'Abrir case':'Gerar case de portfólio'}</a></div>
-  <div class="facts"><div>Área<b>${esc(d.area)}</b></div><div>Cliente / alocação<b>${esc(d.cliente)||'—'}</b></div><div>Experiência<b>${esc(S.experiencias.find(e=>e.id===d.experienciaId)?.empresa)||'—'}</b></div><div>Ticket<b>${d.ticket?(safeUrl(d.link)?`<a href="${esc(d.link)}">${esc(d.ticket)}</a>`:esc(d.ticket)):'Sem ticket'}</b></div><div>Início<b>${esc(fmtY(d.inicio))||'—'}</b></div><div>Conclusão<b>${esc(fmtY(d.conclusao))||'—'}</b></div>${rel.length?`<div>Relacionadas<b>${rel.map(r=>`<a href="#demanda-${r.id}">${esc(r.titulo)}</a>`).join(', ')}</b></div>`:''}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="ghost" data-act="dem-edit" data-id="${d.id}">Editar detalhes</button></div><div id="demedit"></div>
+  <div class="facts" style="margin-top:4px"><div>Área<b>${esc(d.area)}</b></div><div>Cliente / alocação<b>${esc(d.cliente)||'—'}</b></div><div>Experiência<b>${esc(S.experiencias.find(e=>e.id===d.experienciaId)?.empresa)||'—'}</b></div><div>Ticket<b>${d.ticket?(safeUrl(d.link)?`<a href="${esc(d.link)}">${esc(d.ticket)}</a>`:esc(d.ticket)):'Sem ticket'}</b></div><div>Início<b>${esc(fmtY(d.inicio))||'—'}</b></div><div>Conclusão<b>${esc(fmtY(d.conclusao))||'—'}</b></div>${rel.length?`<div>Relacionadas<b>${rel.map(r=>`<a href="#demanda-${r.id}">${esc(r.titulo)}</a>`).join(', ')}</b></div>`:''}</div>
   <section class="panel" style="margin-bottom:20px"><h2>Perguntar por quê</h2>
    <div class="row" style="align-items:flex-end"><label style="flex:1 1 280px">Pergunta<input id="q-${d.id}" placeholder="Ex.: por que seguimos com a timeline própria?"></label><button class="pri" data-act="ask" data-scope="${d.id}">Perguntar</button></div>
    <div class="chips">${decs.filter(x=>x.status==='vigente').slice(0,3).map(x=>`<button data-act="sug" data-scope="${d.id}" data-q="${esc('Por que decidimos: '+x.oque+'?')}">Por que: ${esc(x.oque.length>48?x.oque.slice(0,46)+'…':x.oque)}?</button>`).join('')}${decs.length>1?`<button data-act="sug" data-scope="${d.id}" data-q="O que mudou nas decisões desta demanda ao longo do tempo?">O que mudou ao longo do tempo?</button>`:''}</div>
@@ -422,7 +432,7 @@ function formHTML(k,p={}){
   const dem=p.dem||'';
   return `<div class="rf stack" data-k="${k}">
   <div class="row2"><label>Demanda*<select id="f${k}-dem" data-role="dem" data-f="dem"><option value="">Escolha a demanda</option>${demOpts(dem)}</select></label><label>Data<input type="date" id="f${k}-data" data-f="data" value="${esc(p.data||today())}"></label></div>
-  <div class="nova row2"${dem==='__nova'?'':' hidden'}><label>Título da nova demanda*<input id="f${k}-ntit" data-f="ntit" value="${esc(p.ntit)}"></label><label>Área<select id="f${k}-narea" data-f="narea">${AREAS.map(a=>`<option${a===p.narea?' selected':''}>${a}</option>`).join('')}</select></label></div>
+  <div class="nova row2"${dem==='__nova'?'':' hidden'}><label>Título da nova demanda*<input id="f${k}-ntit" data-f="ntit" value="${esc(p.ntit)}"></label><label>Área<select id="f${k}-narea" data-f="narea" data-newarea>${areaOpts(p.narea)}</select></label></div>
   <label>O que fiz*<textarea id="f${k}-fiz" data-f="fiz" rows="3">${esc(p.fiz)}</textarea></label>
   <label>O que foi alinhado<textarea id="f${k}-alin" data-f="alin" rows="2">${esc(p.alin)}</textarea></label>
   <div class="row2"><label>Com quem<input id="f${k}-quem" data-f="rquem" value="${esc(p.rquem)}" placeholder="Ex.: Helena (PM), Davi (tech)"></label><label>Tags<input id="f${k}-tags" data-f="tags" value="${esc(p.tags)}" placeholder="Separe por vírgula"></label></div>
@@ -432,7 +442,7 @@ function formHTML(k,p={}){
 }
 function readForm(root){
   const v=f=>(root.querySelector(`:scope [data-f="${f}"]`)?.value||'').trim();
-  const o={dem:v('dem'),data:v('data')||today(),ntit:v('ntit'),narea:v('narea'),fiz:v('fiz'),alin:v('alin'),rquem:v('rquem'),tags:v('tags').split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean)};
+  const o={dem:v('dem'),data:v('data')||today(),ntit:v('ntit'),narea:v('dem')==='__nova'?readArea(root.querySelector('[data-f=narea]')):v('narea'),fiz:v('fiz'),alin:v('alin'),rquem:v('rquem'),tags:v('tags').split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean)};
   o.decs=[...root.querySelectorAll('.dec')].map(b=>({oque:b.querySelector('[data-f=oque]').value.trim(),just:b.querySelector('[data-f=just]').value.trim(),subs:b.querySelector('[data-f=subs]').value,quem:b.querySelector('[data-f=quem]').value.trim()})).filter(x=>x.oque||x.just);
   o.anxs=[...root.querySelectorAll('.anx')].map(b=>({tipo:b.querySelector('[data-f=tipo]').value,url:b.querySelector('[data-f=url]').value.trim(),desc:b.querySelector('[data-f=desc]').value.trim(),caso:b.querySelector('[data-f=caso]').checked})).filter(x=>x.url||x.desc);
   let err='';
@@ -442,7 +452,7 @@ function readForm(root){
 }
 function commit(o){
   let did=o.dem;
-  if(did==='__nova'){did=uid('d');S.demandas.push({cliente:lastCli(),experienciaId:S.experiencias[0]?.id||'',id:did,titulo:o.ntit,area:o.narea||AREAS[0],status:'andamento',ticket:'',link:'',objetivo:'',descricao:'',inicio:o.data,conclusao:'',relacionadas:[],resultado:'',lembrete:''})}
+  if(did==='__nova'){did=uid('d');S.demandas.push({cliente:lastCli(),experienciaId:S.experiencias[0]?.id||'',id:did,titulo:o.ntit,area:o.narea||S.areas[0],status:'andamento',ticket:'',link:'',objetivo:'',descricao:'',inicio:o.data,conclusao:'',relacionadas:[],resultado:'',lembrete:''})}
   const rid=uid('r');
   S.registros.push({id:rid,demandaId:did,data:o.data,fiz:o.fiz,alinhado:o.alin,comQuem:o.rquem,tags:o.tags,anexos:o.anxs,salvoEm:Date.now()});
   o.decs.forEach(x=>{if(x.subs){const old=S.decisoes.find(y=>y.id===x.subs);if(old)old.status='substituida'}S.decisoes.push({id:uid('c'),demandaId:did,registroId:rid,data:o.data,oque:x.oque,justificativa:x.just,comQuem:x.quem||o.rquem,status:'vigente',substitui:x.subs||''})});
@@ -523,7 +533,7 @@ async function splitDump(text){
   const prompt=`Você organiza o registro de fim de expediente de uma Product Designer. Hoje é ${today()}.
 Demandas existentes: ${JSON.stringify(dems)}
 Decisões vigentes: ${JSON.stringify(vig)}
-Áreas possíveis: ${JSON.stringify(AREAS)}
+Áreas possíveis: ${JSON.stringify(S.areas)}
 Texto dela:
 """${text}"""
 Separe em UM registro por demanda. Associe à demanda existente mais provável pelo assunto; só proponha nova demanda se claramente não houver nenhuma. Extraia decisões (o que foi decidido) e a justificativa só se ela estiver escrita no texto; se não estiver, deixe "" (não invente). Se uma decisão nova troca uma decisão vigente, preencha "substitui" com o id dela. Links que aparecerem viram anexos.
@@ -532,7 +542,7 @@ Responda SÓ com JSON neste formato:
   try{
     const res=await SAMPLE(prompt,{modelTier:'default'});
     const t=res.text||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-    const items=(j.registros||[]).map(r=>{const ok=r.demandaId&&dm(r.demandaId);return {dem:ok?r.demandaId:'__nova',ntit:ok?'':(r.novaDemanda?.titulo||''),narea:r.novaDemanda?.area||AREAS[0],data:today(),fiz:r.fiz||'',alin:r.alinhado||'',rquem:r.comQuem||'',tags:(r.tags||[]).join(', '),decs:(r.decisoes||[]).map(x=>({oque:x.oque||'',just:x.justificativa||'',subs:S.decisoes.some(y=>y.id===x.substitui&&y.status==='vigente')?x.substitui:''})),anxs:(r.anexos||[]).map(a=>({tipo:TIPOS[a.tipo]?a.tipo:'link',url:a.url||'',desc:a.descricao||''}))}});
+    const items=(j.registros||[]).map(r=>{const ok=r.demandaId&&dm(r.demandaId);return {dem:ok?r.demandaId:'__nova',ntit:ok?'':(r.novaDemanda?.titulo||''),narea:r.novaDemanda?.area||S.areas[0],data:today(),fiz:r.fiz||'',alin:r.alinhado||'',rquem:r.comQuem||'',tags:(r.tags||[]).join(', '),decs:(r.decisoes||[]).map(x=>({oque:x.oque||'',just:x.justificativa||'',subs:S.decisoes.some(y=>y.id===x.substitui&&y.status==='vigente')?x.substitui:''})),anxs:(r.anexos||[]).map(a=>({tipo:TIPOS[a.tipo]?a.tipo:'link',url:a.url||'',desc:a.descricao||''}))}});
     pendingDump={text,items};renderDumpReview(items);
   }catch(e){out.innerHTML=`<p class="err">${e?.code==='rate_limited'?'Muitas chamadas seguidas. Tente de novo em instantes.':'Não consegui separar esse texto. Tente de novo ou use o formulário.'}</p>`}
 }
@@ -564,7 +574,7 @@ function vRelatorios(){const D=repData();
   const st=(n,l,c)=>`<div class="stat${c?' g':''}"><b>${n}</b><span>${l}</span></div>`;
   const fb=(v,l)=>`<button data-act="rep-area" data-v="${v}" class="${rep.area===v?'on':''}">${l}</button>`;
   main.innerHTML=`<div class="row" style="justify-content:space-between"><h1>Relatórios</h1><div class="tabs" style="margin:0"><button data-act="rep-per" data-v="semana" class="${rep.per==='semana'?'on':''}">Semanal</button><button data-act="rep-per" data-v="mes" class="${rep.per==='mes'?'on':''}">Mensal</button></div></div>
-  <div class="row" style="margin:8px 0 16px"><button data-act="rep-nav" data-v="-1" aria-label="Período anterior">‹</button><b class="plabel">${esc(D.r.label)}</b><button data-act="rep-nav" data-v="1" aria-label="Próximo período"${rep.off>=0?' disabled':''}>›</button>${rep.off?'<button class="ghost" data-act="rep-nav" data-v="0">Ir para o atual</button>':''}<span style="flex:1"></span><div class="filters" style="margin:0">${fb('','Todas as áreas')}${AREAS.map(a=>fb(a,a)).join('')}</div></div>
+  <div class="row" style="margin:8px 0 16px"><button data-act="rep-nav" data-v="-1" aria-label="Período anterior">‹</button><b class="plabel">${esc(D.r.label)}</b><button data-act="rep-nav" data-v="1" aria-label="Próximo período"${rep.off>=0?' disabled':''}>›</button>${rep.off?'<button class="ghost" data-act="rep-nav" data-v="0">Ir para o atual</button>':''}<span style="flex:1"></span><div class="filters" style="margin:0">${fb('','Todas as áreas')}${S.areas.map(a=>fb(a,a)).join('')}</div></div>
   <div class="stats">${st(D.regs.length,'Registros')}${st(D.ids.length,'Demandas tocadas')}${st(D.decs.length,'Decisões novas')}${st(D.subst,'Decisões substituídas')}${st(D.gaps.length,'Lacunas abertas',D.gaps.length)}${st(D.concl.length,'Concluídas')}</div>
   <div class="grid" style="margin-top:16px">
    <section class="card"><h2>Por demanda</h2>${D.ids.length?D.ids.map(id=>{const d=dm(id);const rr=D.regs.filter(x=>x.demandaId===id),dd=D.decs.filter(x=>x.demandaId===id);const quem=[...new Set(rr.concat(dd).flatMap(x=>String(x.comQuem||'').split(',')).map(x=>x.trim()).filter(Boolean))];
@@ -702,6 +712,11 @@ function caseMD(){const C=CC||{},L=[],x=v=>v||'';
 
 
 /* ---------- LinkedIn ---------- */
+const areaOpts=sel=>S.areas.map(a=>`<option${a===sel?' selected':''}>${esc(a)}</option>`).join('')+'<option value="__new">+ Nova área…</option>';
+const cliList=()=>`<datalist id="cli-list">${S.clientes.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`;
+function readArea(sel){if(!sel)return S.areas[0]||'';if(sel.value!=='__new')return sel.value;const v=(sel.parentElement.querySelector('[data-newfor]')?.value||'').trim();if(!v)return S.areas[0]||'';if(!S.areas.includes(v))S.areas.push(v);return v}
+function addCli(c){c=(c||'').trim();if(c&&!S.clientes.includes(c))S.clientes.push(c);return c}
+const areaCls=a=>'a'+(Math.max(0,S.areas.indexOf(a))%6);
 const lastCli=()=>S.demandas.slice().reverse().find(d=>d.cliente)?.cliente||'';
 const ym=()=>today().slice(0,7);
 const mLabel=v=>{if(!v)return 'o momento';const [y,m]=v.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+'. de '+y};
@@ -768,6 +783,15 @@ Responda SÓ com JSON: {"responsabilidades":[""],"conquistas":[""],"competencias
   catch(err){btn.disabled=false;st.textContent=err?.code==='rate_limited'?'Muitas chamadas seguidas. Tente em instantes.':'Não consegui gerar agora. Tente de novo.'}
 }
 
+
+/* ---------- cadastros ---------- */
+function vCadastros(){
+  const blk=(k,title,desc,L,field)=>`<section class="card"><h2>${title}</h2><p class="muted" style="margin:-6px 0 12px">${desc}</p>${L.map((v,i)=>{const n=S.demandas.filter(d=>d[field]===v).length;return `<div class="cad"><input id="cad-${k}-${i}" value="${esc(v)}" aria-label="Nome"><span class="muted">${pl(n,'demanda','demandas')}</span><button data-act="cad-ren" data-k="${k}" data-i="${i}">Renomear</button><button class="ghost" data-act="cad-del" data-k="${k}" data-i="${i}"${n?' disabled title="Em uso por demandas"':''}>Excluir</button></div>`}).join('')}<div class="cad"><input id="cad-new-${k}" placeholder="Novo nome"><span></span><button class="pri" data-act="cad-add" data-k="${k}">Adicionar</button></div></section>`;
+  main.innerHTML=`<h1>Áreas e clientes</h1><p class="sub">Listas usadas nas demandas. Renomear atualiza todas as demandas; só dá para excluir o que não está em uso.</p>
+  <div class="grid two">${blk('a','Áreas / times','Ex.: Pós-venda, Catálogo.',S.areas,'area')}${blk('c','Clientes / projetos','Onde você está alocada. Ex.: Casa Aurora.',S.clientes,'cliente')}</div>
+  <p class="muted" style="margin-top:16px">As empresas contratantes ficam em <a href="#linkedin">Texto para LinkedIn</a>.</p>`;
+}
+
 /* ---------- router ---------- */
 let focusId='';
 function route(){
@@ -780,6 +804,7 @@ function route(){
   else if(h==='relatorios')vRelatorios();
   else if(h==='cases')vCases();
   else if(h==='linkedin')vLinkedin();
+  else if(h==='cadastros')vCadastros();
   else if(h.startsWith('case-'))vCase(h.slice(5));
   else vHoje();
   if(focusId){const el=document.getElementById(focusId);focusId='';if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)}}
@@ -812,7 +837,7 @@ document.addEventListener('click',e=>{
   else if(a==='filter'){filt[b.dataset.f]=b.dataset.v;vDemandas()}
   else if(a==='new-dem'){document.getElementById('newdem').innerHTML=newDemForm(b.dataset.st);document.getElementById('nd-t').focus();window.scrollTo(0,0)}
   else if(a==='cancel-new-dem')document.getElementById('newdem').innerHTML='';
-  else if(a==='save-new-dem'){const t=document.getElementById('nd-t').value.trim();if(!t){document.getElementById('nd-t').focus();return}const k=document.getElementById('nd-k').value.trim();const id=uid('d');S.demandas.push({cliente:lastCli(),experienciaId:S.experiencias[0]?.id||'',id,titulo:t,area:document.getElementById('nd-a').value,status:document.getElementById('nd-s').value,ticket:k,link:k?'https://jira.example.com/browse/'+encodeURIComponent(k):'',objetivo:document.getElementById('nd-o').value.trim(),descricao:'',inicio:today(),conclusao:'',relacionadas:[],resultado:'',lembrete:''});persist();location.hash='demanda-'+id}
+  else if(a==='save-new-dem'){const t=document.getElementById('nd-t').value.trim();if(!t){document.getElementById('nd-t').focus();return}const k=document.getElementById('nd-k').value.trim();const id=uid('d');S.demandas.push({cliente:addCli(document.getElementById('nd-c').value),experienciaId:S.experiencias[0]?.id||'',id,titulo:t,area:readArea(document.getElementById('nd-a')),status:document.getElementById('nd-s').value,ticket:k,link:k?'https://jira.example.com/browse/'+encodeURIComponent(k):'',objetivo:document.getElementById('nd-o').value.trim(),descricao:'',inicio:today(),conclusao:'',relacionadas:[],resultado:'',lembrete:''});persist();location.hash='demanda-'+id}
   else if(a==='rep-per'){rep.per=b.dataset.v;rep.off=0;rep.resumo='';vRelatorios()}
   else if(a==='rep-nav'){const v=+b.dataset.v;rep.off=v===0?0:Math.min(0,rep.off+v);rep.resumo='';vRelatorios()}
   else if(a==='rep-area'){rep.area=b.dataset.v;rep.resumo='';vRelatorios()}
@@ -830,9 +855,17 @@ document.addEventListener('click',e=>{
   else if(a==='li-tom'){liSync();S.linkedin.tom=b.dataset.v;persist();vLinkedin()}
   else if(a==='li-copy'){liSync();copyText(liText())}
   else if(a==='li-newexp'){const e={id:uid('e'),empresa:'',cargo:'',inicio:'',fim:'',tipo:'Tempo integral',local:''};S.experiencias.push(e);S.linkedin.expId=e.id;S.linkedin.out=null;persist();vLinkedin()}
-  else if(a==='reset'){S=seed();S.experiencias=[{id:'e1',empresa:'Estúdio Norte',cargo:'Product Designer',inicio:'2024-01',fim:'',tipo:'Tempo integral',local:'Remoto'}];S.demandas.forEach(d=>{d.cliente='Casa Aurora';d.experienciaId='e1'});S.linkedin={expId:'e1',de:'',ate:'',cli:'segmento',segmento:'e-commerce de casa e decoração',tom:'resp',out:null};persist();pendingDump=null;caseSel='';toast('Dados de exemplo restaurados.');route()}
+  else if(a==='dem-edit'){const d=dm(b.dataset.id);document.getElementById('demedit').innerHTML=`<section class="card stack" style="margin:8px 0 0"><h3>Detalhes da demanda</h3><label>Título<input id="de-t" value="${esc(d.titulo)}"></label><div class="row2"><label>Área / time<select id="de-a" data-newarea>${areaOpts(d.area)}</select></label><label>Cliente / projeto<input id="de-c" list="cli-list" value="${esc(d.cliente)}"></label></div><div class="row2"><label>Ticket Jira<input id="de-k" value="${esc(d.ticket)}"></label><label>Link do ticket<input id="de-l" value="${esc(d.link)}" placeholder="https://"></label></div><div class="row2"><label>Experiência<select id="de-e">${S.experiencias.map(x=>`<option value="${x.id}"${x.id===d.experienciaId?' selected':''}>${esc(x.empresa)} · ${esc(x.cargo)}</option>`).join('')}</select></label><label>Objetivo em uma frase<input id="de-o" value="${esc(d.objetivo)}"></label></div>${cliList()}<div class="row"><button class="pri" data-act="dem-save" data-id="${d.id}">Salvar</button><button class="ghost" data-act="dem-cancel">Cancelar</button></div></section>`;document.getElementById('de-t').focus()}
+  else if(a==='dem-cancel')document.getElementById('demedit').innerHTML='';
+  else if(a==='dem-save'){const d=dm(b.dataset.id),g=i=>document.getElementById(i).value.trim();if(!g('de-t')){document.getElementById('de-t').focus();return}Object.assign(d,{titulo:g('de-t'),area:readArea(document.getElementById('de-a')),cliente:addCli(g('de-c')),ticket:g('de-k'),link:g('de-l'),experienciaId:g('de-e'),objetivo:g('de-o')});persist();toast('Demanda atualizada.');vDemanda(d.id)}
+  else if(a==='cad-add'){const k=b.dataset.k,inp=document.getElementById('cad-new-'+k),v=inp.value.trim();if(!v){inp.focus();return}const L=k==='a'?S.areas:S.clientes;if(L.includes(v)){toast('Já existe.');return}L.push(v);persist();vCadastros()}
+  else if(a==='cad-ren'){const k=b.dataset.k,i=+b.dataset.i,L=k==='a'?S.areas:S.clientes,old=L[i],v=document.getElementById(`cad-${k}-${i}`).value.trim();if(!v||v===old)return;if(L.includes(v)){toast('Já existe.');return}L[i]=v;S.demandas.forEach(d=>{if(k==='a'&&d.area===old)d.area=v;if(k==='c'&&d.cliente===old)d.cliente=v});persist();toast('Renomeado.');vCadastros()}
+  else if(a==='cad-del'){const k=b.dataset.k,i=+b.dataset.i,L=k==='a'?S.areas:S.clientes;L.splice(i,1);persist();vCadastros()}
+  else if(a==='reset'){S=seed();S.areas=AREA0.slice();S.clientes=['Casa Aurora'];S.experiencias=[{id:'e1',empresa:'Estúdio Norte',cargo:'Product Designer',inicio:'2024-01',fim:'',tipo:'Tempo integral',local:'Remoto'}];S.demandas.forEach(d=>{d.cliente='Casa Aurora';d.experienciaId='e1'});S.linkedin={expId:'e1',de:'',ate:'',cli:'segmento',segmento:'e-commerce de casa e decoração',tom:'resp',out:null};persist();pendingDump=null;caseSel='';toast('Dados de exemplo restaurados.');route()}
 });
 document.addEventListener('change',e=>{
+  const na=e.target.closest('[data-newarea]');
+  if(na){const ex=na.parentElement.querySelector('[data-newfor]');if(na.value==='__new'&&!ex){na.insertAdjacentHTML('afterend','<input data-newfor placeholder="Nome da nova área">');na.parentElement.querySelector('[data-newfor]').focus()}else if(na.value!=='__new'&&ex)ex.remove();return}
   const s=e.target.closest('[data-role=dem]');if(!s)return;
   const rf=s.closest('.rf');rf.querySelector('.nova').hidden=s.value!=='__nova';
   rf.querySelectorAll('.dec [data-f=subs]').forEach(x=>{x.innerHTML=subsOpts(s.value,'')});

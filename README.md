@@ -13,6 +13,7 @@ Diário de trabalho para Product Designers: registre o que fez, o que foi alinha
 - **Relatórios**: semanal e mensal, com números calculados e resumo em texto.
 - **Cases**: seleção de decisões e anexos para gerar um rascunho de case (página de projeto ou apresentação 16:9).
 - **Texto para LinkedIn**: tópicos para a seção Experiência, com opção de citar o cliente pelo nome, pelo segmento ou omitir.
+- **Áreas e clientes**: listas editáveis de áreas/times e clientes/projetos, usadas nas demandas.
 
 ## Como rodar
 
