@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trama</title>
+<title>Tá Registrado</title>
 <meta name="claude:search" content="Protótipo navegável de um diário de trabalho para product designers. A pessoa organiza as demandas num quadro kanban por status, registra no fim do dia o que fez, o que foi alinhado e as decisões de cada demanda, vê a linha do tempo de decisões de uma demanda e pergunta a um agente de IA por que um caminho foi seguido. Também gera relatórios semanais e mensais e rascunhos de case de portfólio em formato de página ou apresentação de slides, e textos de experiência para perfil profissional. Visual limpo de ferramenta de gestão, parecido com um rastreador de tarefas, com barra lateral clara, quadro kanban e linha do tempo de decisões.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -227,7 +227,7 @@ mark{background:#fff0a8;color:#3d3200;border-radius:3px;padding:0 2px}
 <body>
 <div class="app">
 <aside>
-  <div class="brand"><i>T</i><span>Trama<small>Diário de design</small></span></div>
+  <div class="brand"><i>T</i><span>Tá Registrado<small>Diário de design</small></span></div>
   <a class="cta" href="#registrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Registrar</a>
   <div class="navlbl">Planejamento</div>
   <nav id="nav">
@@ -243,12 +243,12 @@ mark{background:#fff0a8;color:#3d3200;border-radius:3px;padding:0 2px}
   </nav>
   <div class="foot">Dados de exemplo, salvos só neste navegador.<br><button data-act="reset">Restaurar exemplo</button></div>
 </aside>
-<main id="main"><h1>Trama</h1><p class="sub">Carregando…</p></main>
+<main id="main"><h1>Tá Registrado</h1><p class="sub">Carregando…</p></main>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const K='trama.v1';
+const K='taregistrado.v1',K_OLD='trama.v1';
 const AREA0=['Pós-venda','Catálogo'];
 const ST={backlog:'Backlog',andamento:'Em andamento',concluida:'Concluída',cancelada:'Cancelada'};
 const DST={vigente:'Vigente',substituida:'Substituída',revertida:'Revertida'};
@@ -316,7 +316,7 @@ function seed(){
   return {v:2,areas:AREA0.slice(),clientes:['Casa Aurora'],demandas,registros,decisoes,cases:[],perfil:{nome:'',papel:'Product Designer',empresa:''}};
 }
 let S;
-try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}
+try{S=JSON.parse(localStorage.getItem(K)||localStorage.getItem(K_OLD))}catch(e){S=null}
 if(!S||!Array.isArray(S.demandas))S=seed();
 if(!S.v){const sd=seed();['demandas','registros','decisoes'].forEach(k=>sd[k].forEach(x=>{if(!S[k].some(y=>y.id===x.id))S[k].push(x)}));const d3=S.demandas.find(d=>d.id==='d3');if(d3&&!d3.resultado)d3.resultado=sd.demandas.find(d=>d.id==='d3').resultado;S.v=2;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 S.cases=S.cases||[];S.perfil=S.perfil||{nome:'',papel:'Product Designer',empresa:''};
@@ -511,7 +511,7 @@ async function ask(scope,q){
     {name:'buscar_anotacoes',description:'Busca por palavras em registros, decisões e demandas de todo o diário. Use para achar contexto relacionado.',inputSchema:{type:'object',properties:{termo:{type:'string'}},required:['termo']},execute:i=>{trace.push('busca “'+i.termo+'”');return search(i.termo)}}
   ];
   const ctx=scope?`\nA pergunta é sobre a demanda abaixo. Histórico dela:\n${JSON.stringify(histFor(scope))}\n`:'\nA pergunta pode ser sobre qualquer demanda: use as ferramentas para encontrá-la.\n';
-  const prompt=`Você é o agente do Trama, diário de trabalho privado de uma Product Designer. Hoje é ${today()}.
+  const prompt=`Você é o agente do Tá Registrado, diário de trabalho privado de uma Product Designer. Hoje é ${today()}.
 Responda em português do Brasil, direto, à pergunta: "${q}"
 ${ctx}
 Regras:

@@ -1,4 +1,4 @@
-# Trama
+# Tá Registrado
 
 Diário de trabalho para Product Designers: registre o que fez, o que foi alinhado e **por que** cada decisão foi tomada. Depois, consulte o histórico, gere relatórios e transforme demandas concluídas em rascunhos de case de portfólio.
 
@@ -27,6 +27,7 @@ python3 -m http.server
 
 ## Seus dados
 
+- O projeto se chamava **Trama**. Ao abrir esta versão, os dados salvos com o nome antigo são carregados automaticamente.
 - Os registros ficam **somente no `localStorage` do seu navegador**. Nada é enviado para este repositório nem para servidor algum.
 - Os dados de exemplo (empresa "Estúdio Norte", cliente "Casa Aurora", pessoas e demandas) são **fictícios**.
 - O botão **Restaurar exemplo** volta aos dados fictícios.
